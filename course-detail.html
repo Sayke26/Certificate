@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course | BHF Certification Academy</title>
+    <meta name="description" content="Complete course modules and take your certification exam." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="course-detail">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="images/bhflogo.jpg" alt="BHF logo" />
+        <span>BHF Certification Academy</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="index.html#benefits">Benefits</a>
+        <a href="index.html#verify">Verify</a>
+        <a href="login.html" id="nav-auth-link" class="login-link">Login</a>
+        <a href="login.html" id="logout-button" class="btn btn-secondary">Logout</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <div class="breadcrumb">
+        <a href="programs.html">&larr; Back to Programs</a>
+      </div>
+
+      <span class="pill" id="course-pill">Category</span>
+      <h1 id="course-heading">Loading course&hellip;</h1>
+
+      <img id="course-hero-img" class="course-detail-img" src="images/training.svg" alt="Course illustration" />
+
+      <!-- ============ STAGE: OVERVIEW ============ -->
+      <section id="stage-overview" class="detail-section">
+        <h2>About this course</h2>
+        <p id="course-description">Loading description&hellip;</p>
+
+        <h2>What you'll learn</h2>
+        <ul id="course-outcomes" class="course-outcomes"></ul>
+
+        <p class="detail-note">
+          This course includes <strong id="overview-module-count">0</strong> learning modules followed by a
+          20-item certification exam. A passing score of <strong>90%</strong> (18/20) is required to earn
+          your certificate. You may retake the exam as many times as needed.
+        </p>
+
+        <button id="start-course-btn" class="btn btn-primary">Start Course</button>
+      </section>
+
+      <!-- ============ STAGE: MODULES ============ -->
+      <section id="stage-modules" class="detail-section" hidden>
+        <h2>Course Modules</h2>
+        <div class="progress-track">
+          <div class="progress-track-bar" id="module-progress-bar"></div>
+        </div>
+        <p id="module-progress-label" class="progress-value"></p>
+
+        <div id="module-list" class="module-list"></div>
+
+        <button id="to-exam-btn" class="btn btn-primary" disabled onclick="continueToExam()">
+          Continue to Certification Exam
+        </button>
+      </section>
+
+      <!-- ============ STAGE: EXAM ============ -->
+      <section id="stage-exam" class="detail-section" hidden>
+        <h2>Certification Exam</h2>
+        <p class="detail-note">
+          Answer all 20 questions, then submit. You need 90% (18/20) to pass.
+        </p>
+
+        <div id="exam-question-area" class="exam-question-area"></div>
+
+        <div class="progress-track">
+          <div class="progress-track-bar" id="exam-progress-bar"></div>
+        </div>
+        <p id="exam-progress-label" class="progress-value"></p>
+
+        <div class="exam-actions">
+          <button id="exam-prev-btn" class="btn btn-secondary">← Previous</button>
+          <button id="exam-next-btn" class="btn btn-secondary">Next →</button>
+          <button id="exam-submit-btn" class="btn btn-primary" hidden>Submit Exam</button>
+        </div>
+      </section>
+
+      <!-- ============ STAGE: RESULTS ============ -->
+      <section id="stage-results" class="detail-section" hidden>
+        <div class="results-layout">
+          <div class="score-ring-wrap">
+            <svg viewBox="0 0 140 140" class="score-ring">
+              <circle cx="70" cy="70" r="60" class="score-ring-track" />
+              <circle cx="70" cy="70" r="60" class="score-ring-fill" id="score-ring-fill" />
+            </svg>
+            <div class="score-ring-label">
+              <strong id="score-percent">0%</strong>
+              <span id="score-fraction">0 / 20</span>
+            </div>
+          </div>
+          <div class="results-copy">
+            <h2 id="results-heading">Result</h2>
+            <p id="results-message" class="detail-note"></p>
+            <div id="results-actions" class="results-actions"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STAGE: CERTIFICATE ============ -->
+      <section id="stage-certificate" class="detail-section" hidden>
+        <div class="certificate-card">
+          <div class="certificate-topline"></div>
+          <div class="certificate-corner-ribbon certificate-corner-ribbon-tl"></div>
+          <div class="certificate-corner-ribbon certificate-corner-ribbon-tr"></div>
+          <div class="certificate-corner-ribbon certificate-corner-ribbon-bl"></div>
+          <div class="certificate-corner-ribbon certificate-corner-ribbon-br"></div>
+
+          <div class="certificate-header">
+            <div class="certificate-brand-block">
+              <img class="certificate-brand-mark" src="images/bhflogo.jpg" alt="BHF logo" />
+              <div>
+                <div class="certificate-brand-title">BHF</div>
+                <div class="certificate-brand-subtitle">Certification Academy</div>
+              </div>
+            </div>
+            <div class="certificate-code-pill" id="certificate-code-display">Certificate ID</div>
+          </div>
+
+          <div class="certificate-title-block">
+            <h1 class="certificate-main-title">Certificate</h1>
+            <p class="certificate-subtitle">of Completion</p>
+          </div>
+
+          <div class="certificate-body">
+            <p class="certificate-note">This certifies that</p>
+            <h2 id="certificate-name" class="certificate-recipient">Recipient Name</h2>
+            <div class="certificate-name-underline"></div>
+
+            <p class="certificate-body-copy">
+              has successfully completed the required learning experience and demonstrated the knowledge, professionalism, and commitment expected in this recognized BHF program.
+            </p>
+
+            <div class="certificate-program-card">
+              <span class="certificate-program-label">Completed Program</span>
+              <strong id="certificate-course">Course Title</strong>
+              <p class="certificate-program-meta">
+                <span id="certificate-program">Online Certification Program</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="certificate-footer">
+            <div class="certificate-meta-box">
+              <p class="certificate-detail-label">Completion Date</p>
+              <p class="certificate-detail" id="certificate-date">Completion Date</p>
+            </div>
+
+            <div class="certificate-seal-column">
+              <div class="certificate-seal">BHF</div>
+              <div class="certificate-id-pill">ID <strong id="certificate-id-display">BHF-000000</strong></div>
+            </div>
+
+            <div class="certificate-signature-box">
+              <div class="certificate-signature-line"></div>
+              <p class="certificate-detail-label">BHF Authorized Personnel</p>
+              <p class="certificate-detail certificate-signatory" id="certificate-signatory">Signature</p>
+            </div>
+          </div>
+
+          <div class="certificate-qr-placeholder">QR Code<br /><span>Optional</span></div>
+
+          <div class="certificate-actions certificate-actions-center">
+            <button id="download-cert-btn" class="btn btn-primary">Print / Download</button>
+            <button id="return-dashboard-btn" class="btn btn-secondary">Back to Dashboard</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div>
+        <img class="brand-logo" src="images/bhflogo.jpg" alt="BHF logo" />
+        <p>BHF Group of Companies</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="index.html#verify">Verify Certificate</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>education@bhf.com</p>
+        <p>+63 74 442 1000</p>
+      </div>
+    </footer>
+
+    <script src="script.js?v=2"></script>
+    <script>
+      if (typeof updateHeaderAuthLink === 'function') {
+        updateHeaderAuthLink();
+      }
+
+      /* =========================================================
+         COURSE CONTENT DATA
+         Add more entries here to extend the same flow to other
+         courses. Each key matches the `course` query param used
+         on programs.html (the course title).
+      ========================================================= */
+      const PASS_SCORE = 18; // out of 20 (90%)
+
+      const COURSE_DATA = {
+        "Hospitality Management Fundamentals": {
+          image: "images/training.svg",
+          description:
+            "A foundational course covering how hotels and resorts are organized and run day to day. You'll learn how departments work together, what guests expect at each stage of their stay, and the standards that define quality service across the hospitality industry.",
+          outcomes: [
+            "Describe the core departments of a hotel or resort and how they coordinate",
+            "Explain the guest journey from booking to check-out",
+            "Identify the service standards used to measure guest satisfaction",
+            "Recognize basic safety and compliance expectations in hospitality settings"
+          ],
+          modules: [
+            {
+              title: "Module 1: The Hospitality Industry at a Glance",
+              content:
+                "The hospitality industry covers any business built around hosting and serving guests, including hotels, resorts, restaurants, and travel services. What sets it apart from other industries is that the product is largely an experience, not a physical good, so consistency and attentiveness matter as much as the facilities themselves. Properties range from budget inns to luxury resorts, but all of them share the same underlying goal: to make a guest's time away from home feel comfortable, safe, and worth what they paid. Understanding this shared goal is the starting point for every department and every role within a hotel or resort."
+            },
+            {
+              title: "Module 2: Hotel Departments and How They Work Together",
+              content:
+                "A hotel typically operates through several interconnected departments: front office (reservations and guest check-in/out), housekeeping (room readiness and cleanliness), food and beverage (dining and banquet service), and engineering or maintenance (facility upkeep). None of these departments function well in isolation. A late check-out, for example, affects housekeeping's schedule, which affects when the next guest can check in. Strong hospitality management means understanding these dependencies and communicating across departments so that a guest never sees the friction happening behind the scenes."
+            },
+            {
+              title: "Module 3: The Guest Journey",
+              content:
+                "Every guest passes through a predictable sequence: booking, arrival and check-in, the stay itself, and check-out, often followed by post-stay feedback. Each stage is a chance to build trust or lose it. A smooth booking experience sets expectations; a warm, efficient check-in confirms them; the stay either meets or falls short of what was promised; and check-out, plus how feedback is handled afterward, shapes whether the guest returns or recommends the property to others. Mapping the guest journey helps staff anticipate needs before a guest has to ask."
+            },
+            {
+              title: "Module 4: Service Standards and Quality Control",
+              content:
+                "Service standards are the specific, observable behaviors a property commits to, such as response times, greeting protocols, or room inspection checklists. They exist so that quality doesn't depend on which staff member happens to be on shift. Quality control involves regularly auditing against these standards, gathering guest feedback, and retraining where gaps appear. Many properties also follow basic safety and regulatory expectations, including fire safety, food handling, and accessibility requirements, which are treated as a baseline rather than optional extras."
+            }
+          ],
+          questions: [
+            { q: "What primarily distinguishes the hospitality industry from industries that sell physical goods?", options: ["It only operates in cities", "The product is largely an experience", "It does not require trained staff", "It has no competition"], correct: 1 },
+            { q: "Which of the following is NOT typically considered a core hotel department?", options: ["Front office", "Housekeeping", "Food and beverage", "Software development"], correct: 3 },
+            { q: "What is the main responsibility of the front office department?", options: ["Cleaning guest rooms", "Reservations and guest check-in/out", "Preparing banquet menus", "Repairing electrical systems"], correct: 1 },
+            { q: "Why is communication between departments important in a hotel?", options: ["It is not important", "Departments are interconnected and affect each other's schedules", "Only managers need to communicate", "It only matters during emergencies"], correct: 1 },
+            { q: "What is the first stage of the guest journey?", options: ["Check-out", "Booking", "Post-stay feedback", "Room inspection"], correct: 1 },
+            { q: "Why does a smooth check-in matter?", options: ["It has no real impact on the guest experience", "It confirms the expectations set during booking", "It only matters for loyalty program members", "It replaces the need for good service during the stay"], correct: 1 },
+            { q: "What happens after the guest's stay, according to the guest journey?", options: ["Nothing further occurs", "Check-out and post-stay feedback", "Automatic rebooking", "The guest is removed from records"], correct: 1 },
+            { q: "What are service standards?", options: ["Suggestions staff can ignore", "Specific, observable behaviors a property commits to", "Marketing slogans", "Pricing rules"], correct: 1 },
+            { q: "Why do properties use service standards instead of relying on individual staff judgment?", options: ["To reduce staff training costs", "So quality doesn't depend on who is on shift", "Because guests prefer inconsistency", "To avoid hiring experienced staff"], correct: 1 },
+            { q: "What is quality control in a hospitality context?", options: ["Ignoring guest feedback", "Regularly auditing against standards and retraining where needed", "A one-time inspection at opening", "Only checking room prices"], correct: 1 },
+            { q: "Which of these is an example of a regulatory or safety expectation in hospitality?", options: ["Fire safety", "Loyalty point redemption", "Menu pricing", "Room decor themes"], correct: 0 },
+            { q: "What is housekeeping primarily responsible for?", options: ["Reservations", "Room readiness and cleanliness", "Banquet planning", "Accounting"], correct: 1 },
+            { q: "How does a late check-out typically affect hotel operations?", options: ["It has no effect on other departments", "It can affect housekeeping's schedule and the next guest's check-in", "It automatically cancels the next reservation", "It only affects the front office"], correct: 1 },
+            { q: "What range of properties does the hospitality industry include?", options: ["Only luxury resorts", "Only budget inns", "Budget inns to luxury resorts", "Only restaurants"], correct: 2 },
+            { q: "What is the underlying goal shared by all hospitality properties, regardless of price point?", options: ["Maximizing room turnover only", "Making a guest's time feel comfortable, safe, and worth what they paid", "Minimizing staff numbers", "Avoiding guest feedback"], correct: 1 },
+            { q: "What does mapping the guest journey help staff do?", options: ["Increase room rates", "Anticipate guest needs before being asked", "Reduce the number of departments", "Avoid collecting feedback"], correct: 1 },
+            { q: "Which department would most likely handle banquet and dining service?", options: ["Engineering", "Food and beverage", "Front office", "Housekeeping"], correct: 1 },
+            { q: "What role does engineering or maintenance play in a hotel?", options: ["Guest check-in", "Facility upkeep", "Menu design", "Reservations"], correct: 1 },
+            { q: "Why is post-stay feedback important to a hospitality business?", options: ["It has no business value", "It shapes whether a guest returns or recommends the property", "It is only used for legal records", "It replaces the need for service standards"], correct: 1 },
+            { q: "What is a reasonable summary of why hospitality management matters?", options: ["It focuses only on minimizing costs", "It coordinates people, standards, and departments to consistently deliver a positive guest experience", "It is mainly about building design", "It applies only to five-star hotels"], correct: 1 }
+          ]
+        }
+      };
+
+      /* Generic fallback for courses not yet authored in detail */
+      function genericCourseData(title, category) {
+        const modules = Array.from({ length: 5 }, (_, index) => ({
+          title: `Module ${index + 1}: ${category} Essentials`,
+          content:
+            `This module covers the core concepts of ${title} in ${category}. You will learn practical skills, best practices, and examples that prepare you for exam success.`
+        }));
+
+        const questions = Array.from({ length: 20 }, (_, index) => ({
+          q: `Question ${index + 1}: What is one important concept in ${category}?`,
+          options: [
+            `Understanding key service standards`,
+            `Avoiding all customer contact`,
+            `Ignoring policies`,
+            `Using outdated tools`
+          ],
+          correct: 0
+        }));
+
+        return {
+          image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80",
+          description:
+            `This course provides an introductory certificate pathway for ${title}. Study the essential skills, complete the modules, and pass the exam to earn certification.`,
+          outcomes: [
+            `Understand key ${category.toLowerCase()} concepts`,
+            `Complete practical course modules`,
+            `Prepare for the certification exam`,
+            `Receive a completion certificate`
+          ],
+          modules,
+          questions
+        };
+      }
+
+      /* ---------- Read course from query string ---------- */
+      const params = new URLSearchParams(window.location.search);
+      const courseTitle = params.get('course') || 'Course';
+      const savedCourse = typeof findSavedCourse === 'function' ? findSavedCourse(courseTitle) : null;
+      const courseCategory = savedCourse?.category || params.get('category') || 'BHF Certification Academy';
+
+      const data = savedCourse
+        ? {
+            image: savedCourse.img || COURSE_DATA[courseTitle]?.image || 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80',
+            description: savedCourse.description || COURSE_DATA[courseTitle]?.description || `This course provides an introductory certification pathway for ${courseTitle}.`,
+            outcomes: savedCourse.outcomes || COURSE_DATA[courseTitle]?.outcomes || [
+              `Understand key concepts for ${courseTitle}.`,
+              `Complete practical modules and review the material.`,
+              `Prepare for the certification exam.`,
+              `Earn a completion certificate.`
+            ],
+            modules: savedCourse.modules && savedCourse.modules.length ? savedCourse.modules : getModulesFor(courseTitle),
+            questions: savedCourse.questions && savedCourse.questions.length ? savedCourse.questions : COURSE_DATA[courseTitle]?.questions || getExamFor(courseTitle)
+          }
+        : (COURSE_DATA[courseTitle] || genericCourseData(courseTitle, courseCategory));
+      const isAuthored = data.modules.length > 0 && data.questions.length > 0;
+
+      document.title = courseTitle + " | BHF Certification Academy";
+      document.getElementById('course-pill').textContent = courseCategory;
+      document.getElementById('course-heading').textContent = courseTitle;
+      document.getElementById('course-hero-img').src = data.image;
+      document.getElementById('course-hero-img').alt = courseTitle;
+      document.getElementById('course-description').textContent = data.description;
+      document.getElementById('overview-module-count').textContent = data.modules.length;
+
+      const outcomesList = document.getElementById('course-outcomes');
+      if (data.outcomes.length) {
+        data.outcomes.forEach(o => {
+          const li = document.createElement('li');
+          li.textContent = o;
+          outcomesList.appendChild(li);
+        });
+      } else {
+        outcomesList.style.display = 'none';
+      }
+
+      const startBtn = document.getElementById('start-course-btn');
+      if (!isAuthored) {
+        startBtn.disabled = true;
+        startBtn.textContent = "Content Coming Soon";
+      }
+
+      /* ---------- Progress storage ---------- */
+      const slug = courseTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const storageKey = 'bhf_progress_' + slug;
+
+      function loadProgress() {
+        try {
+          return JSON.parse(localStorage.getItem(storageKey)) || { completedModules: [], lastScore: null, passed: false };
+        } catch (e) {
+          return { completedModules: [], lastScore: null, passed: false };
+        }
+      }
+      function saveProgress(progress) {
+        localStorage.setItem(storageKey, JSON.stringify(progress));
+      }
+      let progress = loadProgress();
+
+      /* ---------- Stage elements ---------- */
+      const stages = {
+        overview: document.getElementById('stage-overview'),
+        modules: document.getElementById('stage-modules'),
+        exam: document.getElementById('stage-exam'),
+        results: document.getElementById('stage-results'),
+        certificate: document.getElementById('stage-certificate')
+      };
+      function showStage(name) {
+        Object.values(stages).forEach(s => s.hidden = true);
+        if (stages[name]) {
+          stages[name].hidden = false;
+          window.scrollTo({ top: stages[name].offsetTop - 100, behavior: 'smooth' });
+        }
+      }
+
+      /* ---------- MODULES STAGE ---------- */
+      const moduleListEl = document.getElementById('module-list');
+      const moduleProgressBar = document.getElementById('module-progress-bar');
+      const moduleProgressLabel = document.getElementById('module-progress-label');
+      const toExamBtn = document.getElementById('to-exam-btn');
+
+      function renderModules() {
+        moduleListEl.innerHTML = '';
+        data.modules.forEach((m, idx) => {
+          const done = progress.completedModules.includes(idx);
+          const item = document.createElement('div');
+          item.className = 'module-item' + (done ? ' module-item-done' : '');
+          item.innerHTML = `
+            <div class="module-item-header">
+              <h3>${m.title}</h3>
+              <span class="module-status">${done ? 'Completed' : 'Not started'}</span>
+            </div>
+            <p>${m.content}</p>
+            <button class="btn btn-secondary module-complete-btn" data-idx="${idx}" ${done ? 'disabled' : ''}>
+              ${done ? 'Completed ✓' : 'Mark as Complete'}
+            </button>
+          `;
+          moduleListEl.appendChild(item);
+        });
+
+        moduleListEl.querySelectorAll('.module-complete-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            if (!progress.completedModules.includes(idx)) {
+              progress.completedModules.push(idx);
+              saveProgress(progress);
+            }
+            renderModules();
+            updateModuleProgress();
+          });
+        });
+      }
+
+      function updateModuleProgress() {
+        const total = data.modules.length;
+        const done = progress.completedModules.length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        moduleProgressBar.style.width = pct + '%';
+        moduleProgressLabel.textContent = `${done} of ${total} modules completed`;
+        toExamBtn.disabled = done < total;
+      }
+
+      startBtn.addEventListener('click', () => {
+        if (!isAuthored) return;
+        renderModules();
+        updateModuleProgress();
+        showStage('modules');
+      });
+
+      function continueToExam() {
+        updateModuleProgress();
+        if (!toExamBtn.disabled) {
+          startExam();
+          showStage('exam');
+        }
+      }
+
+      toExamBtn.addEventListener('click', continueToExam);
+
+      /* ---------- EXAM STAGE ---------- */
+      let examAnswers = [];
+      let currentQ = 0;
+
+      const examQuestionArea = document.getElementById('exam-question-area');
+      const examProgressBar = document.getElementById('exam-progress-bar');
+      const examProgressLabel = document.getElementById('exam-progress-label');
+      const examPrevBtn = document.getElementById('exam-prev-btn');
+      const examNextBtn = document.getElementById('exam-next-btn');
+      const examSubmitBtn = document.getElementById('exam-submit-btn');
+
+      function startExam() {
+        examAnswers = new Array(data.questions.length).fill(null);
+        currentQ = 0;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const total = data.questions.length;
+        const q = data.questions[currentQ];
+        examProgressBar.style.width = `${((currentQ + 1) / total) * 100}%`;
+        examProgressLabel.textContent = `Question ${currentQ + 1} of ${total}`;
+
+        examQuestionArea.innerHTML = `
+          <div class="exam-question">
+            <p class="exam-question-text">${currentQ + 1}. ${q.q}</p>
+            <div class="exam-options">
+              ${q.options.map((opt, i) => `
+                <label class="exam-option ${examAnswers[currentQ] === i ? 'exam-option-selected' : ''}">
+                  <input type="radio" name="q${currentQ}" value="${i}" ${examAnswers[currentQ] === i ? 'checked' : ''} />
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        examQuestionArea.querySelectorAll(`input[name="q${currentQ}"]`).forEach(input => {
+          input.addEventListener('change', () => {
+            examAnswers[currentQ] = parseInt(input.value, 10);
+            renderQuestion();
+          });
+        });
+
+        examPrevBtn.disabled = currentQ === 0;
+        const isLast = currentQ === total - 1;
+        examNextBtn.hidden = isLast;
+        examSubmitBtn.hidden = !isLast;
+      }
+
+      examPrevBtn.addEventListener('click', () => {
+        if (currentQ > 0) { currentQ--; renderQuestion(); }
+      });
+      examNextBtn.addEventListener('click', () => {
+        if (currentQ < data.questions.length - 1) { currentQ++; renderQuestion(); }
+      });
+      examSubmitBtn.addEventListener('click', () => {
+        const unanswered = examAnswers.findIndex(a => a === null);
+        if (unanswered !== -1) {
+          currentQ = unanswered;
+          renderQuestion();
+          examQuestionArea.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        gradeExam();
+      });
+
+      const certificateSection = document.getElementById('stage-certificate');
+      const certificateCodeDisplay = document.getElementById('certificate-code-display');
+      const certificateIdDisplay = document.getElementById('certificate-id-display');
+      const certificateNameDisplay = document.getElementById('certificate-name');
+      const certificateCourseDisplay = document.getElementById('certificate-course');
+      const certificateProgramDisplay = document.getElementById('certificate-program');
+      const certificateSignatoryDisplay = document.getElementById('certificate-signatory');
+      const certificateDateDisplay = document.getElementById('certificate-date');
+      const downloadCertBtn = document.getElementById('download-cert-btn');
+      const returnDashboardBtn = document.getElementById('return-dashboard-btn');
+
+      function showCertificate(certificate) {
+        certificateCodeDisplay.textContent = `Certificate ID ${certificate.code}`;
+        certificateIdDisplay.textContent = certificate.code;
+        certificateNameDisplay.textContent = certificate.name;
+        certificateCourseDisplay.textContent = certificate.course;
+        certificateProgramDisplay.textContent = 'Online Certification Program';
+        certificateSignatoryDisplay.textContent = 'BHF Authorized Personnel';
+        certificateDateDisplay.textContent = certificate.date;
+        showStage('certificate');
+      }
+
+      downloadCertBtn?.addEventListener('click', () => {
+        window.print();
+      });
+      returnDashboardBtn?.addEventListener('click', () => {
+        window.location.href = 'dashboard.html';
+      });
+
+      /* ---------- GRADING (immediate) ---------- */
+      function gradeExam() {
+        let correctCount = 0;
+        data.questions.forEach((q, i) => {
+          if (examAnswers[i] === q.correct) correctCount++;
+        });
+        const total = data.questions.length;
+        const pct = Math.round((correctCount / total) * 100);
+        const passed = correctCount >= PASS_SCORE;
+
+        progress.lastScore = { correctCount, total, pct, passed, date: new Date().toISOString() };
+        if (passed) progress.passed = true;
+        saveProgress(progress);
+
+        renderResults(correctCount, total, pct, passed);
+        showStage('results');
+      }
+
+      function renderResults(correctCount, total, pct, passed) {
+        const circumference = 2 * Math.PI * 60;
+        const fillEl = document.getElementById('score-ring-fill');
+        fillEl.style.strokeDasharray = `${circumference}`;
+        fillEl.style.strokeDashoffset = `${circumference}`;
+        fillEl.classList.toggle('score-ring-pass', passed);
+        fillEl.classList.toggle('score-ring-fail', !passed);
+
+        document.getElementById('score-percent').textContent = pct + '%';
+        document.getElementById('score-fraction').textContent = `${correctCount} / ${total}`;
+
+        const heading = document.getElementById('results-heading');
+        const message = document.getElementById('results-message');
+        const actions = document.getElementById('results-actions');
+        actions.innerHTML = '';
+
+        if (passed) {
+          heading.textContent = "Congratulations, you passed!";
+          message.textContent = `You scored ${pct}% (${correctCount}/${total}), meeting the 90% requirement. Your certificate for "${courseTitle}" is ready.`;
+
+          const auth = getAuth();
+          if (auth) {
+            const existingCert = findUserCertificate(auth.email, courseTitle);
+            const certificate = existingCert || createCertificateFor({
+              name: auth.name || 'Learner',
+              course: courseTitle,
+              email: auth.email,
+              score: correctCount,
+              total
+            });
+            progress.certificate = certificate.code;
+            saveProgress(progress);
+
+            const viewCertBtn = document.createElement('button');
+            viewCertBtn.className = 'btn btn-primary';
+            viewCertBtn.textContent = 'View Certificate';
+            viewCertBtn.addEventListener('click', () => {
+              showCertificate(certificate);
+            });
+            actions.appendChild(viewCertBtn);
+          }
+
+          const verifyBtn = document.createElement('a');
+          verifyBtn.href = 'index.html#verify';
+          verifyBtn.className = 'btn btn-secondary';
+          verifyBtn.textContent = 'Verify Certificate';
+          actions.appendChild(verifyBtn);
+        } else {
+          heading.textContent = "Not quite a pass yet";
+          message.textContent = `You scored ${pct}% (${correctCount}/${total}). A score of 90% (18/20) is required to pass. Review the modules and try again — you can retake the exam right away.`;
+          const retakeBtn = document.createElement('button');
+          retakeBtn.className = 'btn btn-primary';
+          retakeBtn.textContent = 'Retake Exam';
+          retakeBtn.addEventListener('click', () => {
+            startExam();
+            showStage('exam');
+          });
+          actions.appendChild(retakeBtn);
+
+          const reviewBtn = document.createElement('button');
+          reviewBtn.className = 'btn btn-secondary';
+          reviewBtn.textContent = 'Review Modules';
+          reviewBtn.addEventListener('click', () => {
+            renderModules();
+            showStage('modules');
+          });
+          actions.appendChild(reviewBtn);
+        }
+
+        // animate ring after paint
+        requestAnimationFrame(() => {
+          const offset = circumference - (pct / 100) * circumference;
+          fillEl.style.transition = 'stroke-dashoffset 1s ease';
+          fillEl.style.strokeDashoffset = offset;
+        });
+      }
+
+      /* ---------- Resume where the learner left off ---------- */
+      if (isAuthored && progress.completedModules.length > 0 && progress.completedModules.length < data.modules.length) {
+        renderModules();
+        updateModuleProgress();
+        showStage('modules');
+      } else if (isAuthored && progress.completedModules.length === data.modules.length && progress.lastScore) {
+        renderModules();
+        updateModuleProgress();
+        renderResults(progress.lastScore.correctCount, progress.lastScore.total, progress.lastScore.pct, progress.lastScore.passed);
+        showStage('results');
+      }
+    </script>
+  </body>
+</html>

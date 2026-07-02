@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | BHF Certification Academy</title>
+    <meta name="description" content="Sign in to your BHF Certification Academy account." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="login">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <!-- Login Form Side -->
+        <div class="auth-panel">
+          <a class="brand" href="index.html">
+            <img class="brand-logo" src="images/bhflogo.jpg" alt="BHF logo" />
+            <span>BHF Certification Academy</span>
+          </a>
+
+          <h2>Welcome back</h2>
+          <p>Sign in to access your learning dashboard and certifications.</p>
+
+          <form id="login-form" class="auth-form">
+            <input 
+              id="email" 
+              type="email" 
+              placeholder="Email address" 
+              required 
+              autocomplete="email"
+            />
+            <input 
+              id="password" 
+              type="password" 
+              placeholder="Password" 
+              required 
+              autocomplete="current-password"
+            />
+            <button class="btn btn-primary" type="submit">Sign In</button>
+          </form>
+
+          <div id="login-banner" class="auth-alert" aria-live="polite"></div>
+          <p id="login-note" class="form-note" aria-live="polite"></p>
+
+          <div class="auth-actions">
+            <a class="btn btn-secondary" href="signup.html">Create account</a>
+            <button id="admin-login-button" type="button" class="btn btn-secondary">Login as admin</button>
+          </div>
+
+          <div class="auth-links">
+            <a href="index.html">Back home</a>
+            <a href="programs.html">View programs</a>
+          </div>
+
+          <p class="form-note">
+            Don't have an account? <a href="signup.html">Sign up</a> now.
+          </p>
+        </div>
+
+        <!-- Hero / Info Side -->
+        <div class="auth-panel hero-panel">
+          <p class="eyebrow">Secure Portal</p>
+          <h2>Learn, certify, and grow with BHF.</h2>
+          <p>Track your training progress, manage enrollments, and keep your credentials in one place.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+  </body>
+</html>
